@@ -3,13 +3,16 @@ import { logger } from "./config/global";
 
 async function main() {
   try {
-    const accounts = loadAccountsFromFile(process.env.ACCOUNTS_FILE_PATH || '/home/princek/Desktop/temp/accounts.json');
+    const accountsFilePath = process.env.ACCOUNTS_FILE_PATH || 'accounts.json';
+    const accounts = loadAccountsFromFile(accountsFilePath);
+
+    logger.info(`Loaded accounts from: ${accountsFilePath}`);
 
     const angelOneFeed = createAngelOneFeedService({
       accounts,
       subscriptionMode: SubscriptionMode.QUOTE,
       exchangeTypes: [ExchangeType.NSE_CM],
-      maxTokensPerConnection: 1004,
+      maxTokensPerConnection: 1000,
       maxLoginRetries: 5,
       skipExcessTokens: true,
       postLoginDelayMs: 1000,

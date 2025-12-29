@@ -99,6 +99,12 @@ export class AngelOneFeedService extends EventEmitter {
       this.emitEvent(FeedEventType.INFO, createInfoResponse(`Configuration mapping applied: ${scripMasterEntries.length.toLocaleString()} tokens matched exchange settings`));
     }
 
+    if (scripMasterEntries.length === 0) {
+      const msg = `No tokens found for the configured Exchange Types: [${this.config.exchangeTypes?.join(', ') || 'ALL'}]. Please check your exchangeTypes configuration.`;
+      this.emitEvent(FeedEventType.WARN, createWarnResponse('NO_TOKENS_MATCHED', msg));
+      return;
+    }
+
     const tokensByExchange = groupTokensByExchange(scripMasterEntries);
     const totalTokens = scripMasterEntries.length;
     const tokensPerAccount = this.maxTokensPerConnection;

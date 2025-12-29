@@ -1,14 +1,19 @@
 {
-  "name": "temp",
-  "version": "1.0.0",
-  "description": "",
+  "name": "angel-one-feed",
+  "version": "1.0.1",
+  "description": "High-performance Angel One market data feed service",
   "main": "index.js",
   "scripts": {
-    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node index.js",
     "dev": "tsx watch src/index.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "angelone",
+    "marketfeed",
+    "smartapi"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {

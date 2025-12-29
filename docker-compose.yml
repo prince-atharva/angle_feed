@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  angel-feed:
+    build: .
+    container_name: angel-feed-service
+    restart: unless-stopped
+    
+    volumes:
+      - ./accounts.json:/app/accounts.json
+      - ./logs:/app/logs
+    
+    environment:
+      - ACCOUNTS_FILE_PATH=/app/accounts.json
+      - NODE_ENV=production
+
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
